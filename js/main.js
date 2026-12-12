@@ -3,7 +3,7 @@ import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
 import { renderUsers, showMessage } from "./ui.js";
-import { filterUsers } from "./filter.js";
+import { filterUsers, sortUsers } from "./filter.js";
 const state = {
     users: [],
     favs: load(KEYS.favs, []), // back after a reload
@@ -15,8 +15,7 @@ const state = {
 };
 
 function visibleUsers() { // state -> what to show
-    return filterUsers(state.users, state)
-    .sort((a, b) => a[state.sortBy].localeCompare(b[state.sortBy]));
+    return sortUsers(filterUsers(state.users, state), state.sortBy);
 }
 const render = () => renderUsers(visibleUsers(), state.favs, state.openUserId, state.posts);
 
