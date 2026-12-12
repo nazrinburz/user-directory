@@ -1,0 +1,4 @@
+node_modules/
+.env
+dist/
+JS_L11.pdf
