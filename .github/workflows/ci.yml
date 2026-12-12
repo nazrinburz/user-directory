@@ -1,0 +1,15 @@
+name: CI
+on: [push, pull_request] # when to run
+
+jobs:
+  check:
+    runs-on: ubuntu-latest # a fresh virtual machine
+    steps:
+      - uses: actions/checkout@v4 # get the code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # exact versions from the lock file
+      - run: npm run lint
+      - run: npm test
